@@ -18,9 +18,10 @@
 - [x] **Identifikation der Forschung:** Erstelle Suchstrings mit booleschen Operatoren (AND/OR) und durchsuche digitale Bibliotheken (z. B. IEEE Xplore, ACM Digital Library, Google Scholar).
 - [ ] **Auswahl der Primärstudien:** Hier filterst du die Treffer in mehreren Runden:
   - [x] **Refinement 1:** Packe alle Resultate zusammen und filter unvollständige Quellen und Duplikate
-  - [ ] **Refinement 2:** Titel prüfen. Passt das Paper zu den IC/EC?
-  - [ ] **Refinement 3:** Abstract, Einleitung und Konklusions Abschnitte untersuchen. Passt das Paper zu den IC/EC?
-  - [ ] **Refinement 4:** Volltext lesen und final entscheiden. Passt das Paper zu den IC/EC?
+  - [x] **Refinement 2:** Titel prüfen. Passt das Paper zu den IC/EC?
+  - [ ] **Refinement 3:** Abstract. Passt das Paper zu den IC/EC?
+  - [ ] **Refinement 4:** Einleitung und Konklusions Abschnitte untersuchen. Passt das Paper zu den IC/EC?
+  - [ ] **Refinement 5:** Volltext lesen und final entscheiden. Passt das Paper zu den IC/EC?
     - - [ ] **Quality Assessment:** Nicht jede Studie ist methodisch sauber. Erstelle eine Checkliste (z. B. 5–10 Fragen), um die Vertrauenswürdigkeit der Ergebnisse zu bewerten.
     	- **Tipp:** Ein Paper kann thematisch passen, aber aufgrund schlechter Methodik bei der Datensynthese geringer gewichtet werden.
   - [ ] **Snowballing:** Führe mit den extrahierten Papern Forward und Backward Snowballing durch

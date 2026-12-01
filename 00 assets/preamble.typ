@@ -1,5 +1,5 @@
 #import "@preview/charged-ieee:0.1.4": ieee
-#import "template-Functions-V1.0a.typ": *
+#import "template-Functions-V1.2.typ": *
 
 // Own Commands
 #let citeauthor(cite-label) = cite(cite-label, form: "prose")

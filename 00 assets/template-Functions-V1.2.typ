@@ -18,6 +18,8 @@
 #let lightBlue = rgb("#00CDFF")
 #let lightGreen = rgb("#8DD100")
 #let darkBlue = rgb("#0007A3")
+#let academicBlue = rgb("#5d86af")
+#let academicGreen = rgb("#108249")
 #let purple = rgb("#9700FF")
 #let pink =  rgb("#ff6581")
 
@@ -31,16 +33,29 @@
 #let minorGridLines = 0.2pt + gridColor
 
 // Markieren
-#let mark(color: magenta, ..args) = {
+#let underlineText = underline
+#let mark(color: magenta, underline: false, bold: true, ..args) = {
   let argArr = args.pos()
   let n = argArr.len()
   if (n == 2){
     color = argArr.remove(0)
   }
   let body = argArr.join()
-  text(fill: color)[*#body*]
+  body = text(fill: color, body)
+  body = if bold { strong(body) } else { body }
+  body = if underline { underlineText(body) } else { body }
+  body
 }
 #let markColor(color, ..body) = mark(color, body)
+#let customLink(
+  url,
+  body,
+  color: academicBlue.darken(30%),
+  underline: true,
+  bold: false,
+) = {
+  mark(color, underline: underline, bold: bold, link(url, body))
+}
 
 // Format
 #let headingFunc(numbering: false, pBreak: true, body) = [
@@ -55,7 +70,7 @@
   }
 ]
 
-#let blockQuote(textColor: black, marks: "\"", italic: true, dist: 0.5em,quote) = align(center)[
+#let blockQuote(textColor: black, marks: "\"", italic: true, dist: 0em, quote) = align(center)[
   #v(dist)
   #if italic {
     [#mark(textColor)[_#marks#quote#marks _]]
@@ -77,7 +92,11 @@
 
 #let centering(body) = align(center)[#body]
 
-#let imgBox(inset: 0.25em, body) = stBox(inset: inset)[#body]
+#let imgBox(inset: 0.25em, alignment: center, body) = {
+  align(alignment)[
+    #stBox(inset: inset)[#body]
+  ]
+}
 
 // Antwort Umgebungen
 #let karos(height, task: "", alignment: left, inset: 0.5em, ..body) = {
@@ -209,7 +228,7 @@
   ]
 }
 
-#let contentBox(fill: backColor, alignment: left, body) = stBox(width: 100%, inset: 0.75em, fill: fill, alignment: alignment)[#body]
+#let contentBox(fill: backColor, alignment: left, body, width: 100%, inset: 0.75em) = stBox(width: width, inset: inset, fill: fill, alignment: alignment)[#body]
 
 // Antwortlinie
 #let answer(hoehe: auto, color: blue, ..body) = {
@@ -321,16 +340,20 @@
 
 // Koordinatensystem
 #let coordinateSystem(
+  symMinMaxXY: none,
+  symMinMaxX: none,
+  symMinMaxY: none,
   minX: 0,
   maxX: 2,
   minY: 0,
   maxY: 2,
   width: 0,
   height: 0,
-  scale: 1.25,
+  scale: 1,
   headline: [],
   boxWidth: auto,
   boxHeight: auto,
+  show-labeling: true,
   show-origin: true,
   show-xticks: true,
   show-yticks: true,
@@ -340,6 +363,43 @@
   color-palette: (blue, red, green, orange, purple, magenta, color.fuchsia, color.maroon),
   ..sink,
 ) = {
+  // Using symMinMaxX
+  if (symMinMaxX != none){
+    if (symMinMaxX < 0){
+      symMinMaxX = -1 * symMinMaxX
+    }
+    minX = - symMinMaxX
+    maxX = symMinMaxX
+  }
+
+  // Using symMinMaxY
+  if (symMinMaxY != none){
+    if (symMinMaxY < 0){
+      symMinMaxY = -1 * symMinMaxY
+    }
+    minY = - symMinMaxY
+    maxY = symMinMaxY
+  }
+
+
+  // Using symMinMaxXY
+  if (symMinMaxXY != none){
+    if (symMinMaxXY < 0){
+      symMinMaxXY = -1 * symMinMaxXY
+    }
+    minX = - symMinMaxXY
+    maxX = symMinMaxXY
+    minY = - symMinMaxXY
+    maxY = symMinMaxXY
+  }
+
+  // Show Labeling
+  if (not show-labeling){
+    show-origin = false
+    show-xticks = false
+    show-yticks = false
+  }
+
   // Calculate Width
   if (xtick-lbl.len() >= 1) {
     maxX = xtick-lbl.len() + 1
@@ -437,7 +497,29 @@
 }
 
 // Säulendiagramm
-#let barChart(x-labels, y-values, showNumbers: false) = {
+#let bar-chart-colors = (
+  rgb(63, 144, 218),
+  rgb(255, 169, 14),
+  rgb(189, 31, 1),
+  rgb(148, 164, 162),
+  rgb(131, 45, 182),
+  rgb(169, 107, 89),
+  rgb(231, 99, 0),
+  rgb(185, 172, 112),
+  rgb(113, 117, 129),
+  rgb(146, 218, 221),
+)
+
+#let barChart(
+  x-labels,
+  showNumbers: false,
+  legend: none,
+  colors: bar-chart-colors,
+  legend_placement: right + top,
+  legend_dx: 0pt,
+  legend_dy: 0.25em,
+  ..bars
+) = {
   show: lq.show_(
     lq.tick-label.with(kind: "x"),
     it => box(
@@ -445,12 +527,149 @@
       align(right, rotate(-45deg, reflow: true, it))
     ),
   )
+  let x = range(x-labels.len())
+  let series = bars.pos()
 
-  let y-sorted = y-values.sorted()
+  // Globales Maximum über alle Reihen hinweg
+  let y-sorted = series.flatten().sorted()
   let yMin = if y-sorted.first() < 0 {y-sorted.first()} else {0}
-  let yMax = y-sorted.last() + 4
+  let yMax = y-sorted.last() + y-sorted.last() / 8
 
+  // Anzahl der Datenreihen → Breite und Versatz berechnen
+  let n = series.len()
+  let bar-width = 0.8 / n                 // 80 % der Kategorie‑Breite, gleichmäßig verteilt
+  let offset(i) = (i - (n - 1) / 2) * bar-width // zentrierter Versatz pro Reihe
+
+  let label-overlap-threshold = (yMax - yMin) * 0.05
+  let label-shift = (yMax - yMin) * 0.06
+
+  assert(colors.len() > 0, message: "Die Farbpalette darf nicht leer sein.")
+  let bar-plots = series.enumerate().map(((i, serie)) => {
+    lq.bar(
+      x,
+      serie,
+      width: bar-width,
+      offset: offset(i),
+      fill: colors.at(calc.rem(i, colors.len())),
+    )
+  })
+  let number-labels = if showNumbers {
+    series.enumerate().map(((i, serie)) =>
+      range(serie.len()).zip(serie).map(((xi, yi)) =>
+        {
+          let overlaps = if i == 0 {
+            0
+          } else {
+            range(i).filter(j => {
+              let previous-y = series.at(j).at(xi)
+              let same-height = yi >= previous-y - label-overlap-threshold and yi <= previous-y + label-overlap-threshold
+              let too-wide = str(yi).len() + str(previous-y).len() > 2
+              same-height and too-wide
+            }).len()
+          }
+          lq.place(
+            xi + offset(i),
+            yi + overlaps * label-shift,
+            align: bottom,
+            pad(0.2em)[*#yi*],
+            z-index: 6,
+          )
+        }
+      )
+    ).flatten()
+  } else {
+    ()
+  }
+
+  let chart = align(
+    center,
+    lq.diagram(
+      legend: none,
+      xaxis: (
+        ticks: x-labels.enumerate(),
+        subticks: none,
+      ),
+      yaxis: (
+        lim: (yMin, yMax),
+      ),
+      // ---------------------------------------------------
+      // Balken für jede Datenreihe (clustered bar chart)
+      // `i` ist der Index, `serie` das Tupel mit den y‑Werten
+      ..number-labels,
+      ..bar-plots,
+      // ---------------------------------------------------
+      // Werte oberhalb jeder Säule (nur bei showNumbers)
+      /*..if showNumbers {
+        for (i, serie) in series.enumerate() {
+          range(x.len()).zip(serie).map(((xi, yi) => {
+            let xi-off = xi + offset(i)
+            lq.place(xi-off, yi, align: bottom, pad(0.2em)[*#yi*])
+          }))
+        }
+      }*/
+    )
+  )
+
+  if type(legend) == array and legend.len() > 0 {
+    let legend-cells = legend.enumerate().map(((i, label)) => (
+      box(
+        width: 1em,
+        height: 0.7em,
+        fill: colors.at(calc.rem(i, colors.len())),
+        radius: 0.25em
+      ),
+      text(size: 8pt)[#label],
+    )).flatten()
+
+    let legend-grid = contentBox(width: auto, inset: 0.5em, alignment: center, fill: aqua.lighten(75%),
+      grid(
+        columns: (auto, auto),
+        align: center + horizon,
+        column-gutter: 0.5em,
+        row-gutter: 0.5em,
+        ..legend-cells,
+      )
+    )
+    chart
+    place(
+      legend_placement,
+      dx: legend_dx,
+      dy: legend_dy,
+    )[#legend-grid]
+
+    /*grid(
+      columns: (auto, auto),
+      gutter: 0.2em,
+      align: center + horizon,
+      chart,
+      contentBox(legend-grid, width: auto, inset: 0.5em, alignment: center),
+    )*/
+  } else {
+    chart
+  }
+
+/*
+  let kategorien = ("Q1", "Q2", "Q3")
+  let x = range(kategorien.len())
   align(center)[
+    #lq.diagram(
+    xaxis: (
+      ticks: kategorien.enumerate(),
+      subticks: none,
+    ),
+    lq.bar(
+      x, (12, 18, 14),
+      width: 0.35,
+      offset: -0.18,
+      label: "Ist",
+    ),
+    lq.bar(
+      x, (10, 15, 19),
+      width: 0.35,
+      offset: 0.18,
+      label: "Plan",
+    ),
+  )
     #lq.diagram(
       xaxis: (
         ticks: x-labels.enumerate(),
@@ -463,6 +682,10 @@
         range(y-values.len()),
         y-values
       ),
+      lq.bar(
+        range(y-values.len()),
+        y-values
+      ),
       // Werte oberhalb jeder Säule (nur bei showNumbers)
       ..if showNumbers {
         range(y-values.len()).zip(y-values).map(((x, y)) =>
@@ -470,5 +693,5 @@
         )
       }
     )
-  ]
+  ]*/
 }

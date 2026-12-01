@@ -345,7 +345,40 @@ A selected primary study must pass all Inclusion Criteria and does not fail any 
 == Refinement 2: Checking Title and Keywords against IC/EC
 
 #figure(
-  barChart(showNumbers: true, ([#mark(green)[(IC1)]], [#mark(green)[(IC2)]], [#mark(green)[(IC3)]], [#mark(red)[(EC1)]], [#mark(red)[(EC2)]], [#mark(red)[(EC3)]], [#mark(red)[(EC4)]], [#mark(red)[(EC5)]], [#mark(yellow)[No decision]]), (32,4,0,0,4,39,0,0,6)),
-  caption: [Bar-Chart of the Title and Keyword Screening of the ACM/Abstract-Search Sub-Collection. Through this one can roughly decide whether the paper lies in the migration context #mark(green)[(IC1)] or not #mark(red)[(EC3)]. They were 4 Books identified #mark(red)[(EC2)].]
+  barChart(
+    showNumbers: true,
+    ([#mark(green)[(IC1)]], [#mark(green)[(IC2)]], [#mark(green)[(IC3)]], [#mark(red)[(EC1)]], [#mark(red)[(EC2)]], [#mark(red)[(EC3)]], [#mark(red)[(EC4)]], [#mark(red)[(EC5)]], [#mark(yellow)[No decision]]),
+    (135,16,0,1,15,126,0,0,18)
+    ),
+  caption: [
+    Bar-Chart of the Title and Keyword Screening. Through this one can roughly decide whether the paper lies in the migration context #mark(green)[(IC1)] or not #mark(red)[(EC3)]. They were 4 Books identified #mark(red)[(EC2)] and one no scientific paper as it just contains a table of content #mark(red)[(EC1)].
+  ]
 )
+
+#figure(
+  barChart(
+    showNumbers: true,
+    legend: ([Abstract-Search],[Full-Text-Search]),
+    ([#mark(green)[(IC1)]], [#mark(green)[(IC2)]], [#mark(green)[(IC3)]], [#mark(red)[(EC1)]], [#mark(red)[(EC2)]], [#mark(red)[(EC3)]], [#mark(red)[(EC4)]], [#mark(red)[(EC5)]], [#mark(yellow)[No decision]]),
+    (80,8,0,1,10,68,0,0,11),
+    (119,15,0,1,11,107,0,0,13)
+    ),
+  caption: [
+    Bar-Chart of the Title and Keyword Screening. Through this one can roughly decide whether the paper lies in the migration context #mark(green)[(IC1)] or not #mark(red)[(EC3)]. They were 4 Books identified #mark(red)[(EC2)] and one no scientific paper as it just contains a table of content #mark(red)[(EC1)].
+  ]
+)
+
+#figure(
+  barChart(
+    showNumbers: true,
+    legend: ([ACM],[IEEE]),
+    ([#mark(green)[(IC1)]], [#mark(green)[(IC2)]], [#mark(green)[(IC3)]], [#mark(red)[(EC1)]], [#mark(red)[(EC2)]], [#mark(red)[(EC3)]], [#mark(red)[(EC4)]], [#mark(red)[(EC5)]], [#mark(yellow)[No decision]]),
+    (59,4,0,0,4,70,0,0,10),
+    (81,14,0,1,12,61,0,0,10)
+    ),
+  caption: [
+    Bar-Chart of the Title and Keyword Screening. Through this one can roughly decide whether the paper lies in the migration context #mark(green)[(IC1)] or not #mark(red)[(EC3)]. They were 4 Books identified #mark(red)[(EC2)] and one no scientific paper as it just contains a table of content #mark(red)[(EC1)].
+  ]
+)
+
 

@@ -5,9 +5,9 @@
 ]
 
 #block(fill: rgb("f8f9fa"), inset: 8pt, radius: 3pt, width: 100%)[
-  #text(size: 0.9em)[*SLR*]
+  #text(size: 0.9em)[*R2-Title-Screening*]
   #block(fill: rgb("#e0e0e0"), inset: 4pt, radius: 3pt, width: 100%)[
-    #text(size: 0.9em)[*Excluded*: EC2]
+    #text(size: 0.9em)[*Exclude*: EC2]
   ]
 ]
 

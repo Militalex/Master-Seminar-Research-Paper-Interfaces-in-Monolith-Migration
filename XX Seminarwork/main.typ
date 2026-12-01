@@ -2,7 +2,8 @@
 
 #show: template-setup.with(
   doc-title: [Interface Design after Monolith Decomposition during the Migration to Microservices:\ A Systematic Literature Review],
-  doc-abstract: lorem(120)
+  doc-abstract: lorem(200),
+  render-notes: true,
 )
 
 = Introduction

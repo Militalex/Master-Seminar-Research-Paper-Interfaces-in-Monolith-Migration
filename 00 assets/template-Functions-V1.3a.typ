@@ -32,6 +32,23 @@
 #let gridLines = 1pt + gridColor
 #let minorGridLines = 0.2pt + gridColor
 
+// Notes and Todos
+#let render-notes-state = state("render-notes", true)
+#let note(body) = context {
+  if render-notes-state.get() {
+    text(fill: darkRed)[#v(1em)*NOTES:*\ #body]
+  } else {
+    []
+  }
+}
+#let todo(body) = context {
+  if render-notes-state.get() {
+    text(fill: purple)[*< TODO: #body >*]
+  } else {
+    []
+  }
+}
+
 // Markieren
 #let underlineText = underline
 #let mark(color: magenta, underline: false, bold: true, ..args) = {
@@ -70,6 +87,7 @@
   }
 ]
 
+// Quotes
 #let blockQuote(textColor: black, marks: "\"", italic: true, dist: 0em, quote) = align(center)[
   #v(dist)
   #if italic {

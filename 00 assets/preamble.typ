@@ -1,21 +1,19 @@
 #import "@preview/charged-ieee:0.1.4": ieee
-#import "template-Functions-V1.2.typ": *
+#import "template-Functions-V1.3a.typ": *
 
 // Own Commands
 #let citeauthor(cite-label) = cite(cite-label, form: "prose")
 
-#let note(body) = text(fill: color.darken(red, 50%))[#v(1em)*NOTES:*\ #body]
-#let todo(body) = text(fill: purple)[*< TODO: #body >*]
-
 #let template-setup(
   doc-title: [Beispiel Titel: Bitte anpassen],
+  render-notes: true,
   doc-authors: (
     (
       name: "Alexander Ley",
       department: [Computer Science Department],
       organization: [University of applied science Bonn-Rhein-Sieg],
       location: [Sankt Augustin, Germany],
-      email: "s6alleyy@outlook.de"
+      email: "LeyAlexander6@outlook.com"
     ),
   ),
   doc-abstract: none,
@@ -41,5 +39,6 @@
     figure-supplement: doc-figure-supplement,
   )
 
+  render-notes-state.update(render-notes)
   body
 }

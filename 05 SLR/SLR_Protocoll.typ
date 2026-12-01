@@ -305,9 +305,10 @@ The Search String for Springer had to be adapted, as no abstract search was poss
 A selected primary study must pass all Inclusion Criteria and does not fail any Exclusion Criteria.
 
 === Inclusion:
-- #mark(green)[(IC1)] The study investigates the migration, decomposition, or modernization of a monolithic application into microservices.
-- #mark(green)[(IC2)] The study addresses the identification, definition, design, derivation, or evaluation of microservice interfaces.
-- #mark(green)[(IC3)] The study provides sufficient information to answer at least one research question.
+- #mark(green)[(IC1)] The paper investigates the migration, decomposition, or modernization of a monolithic application into microservices.
+- #mark(green)[(IC2)] The paper contains information about microservices interfaces.
+- #mark(green)[(IC3)] The study addresses the identification, definition, design, derivation, or evaluation of microservice candidates after the decomposition step.
+- #mark(green)[(IC4)] The study provides sufficient information to answer at least one research question.
 
 === Exclusion:
 - #mark(red)[(EC1)] The record is not a scientific contribution. Peer review is not required and grey literature is eligible.
@@ -381,4 +382,6 @@ A selected primary study must pass all Inclusion Criteria and does not fail any 
   ]
 )
 
+
+== Refinement 3: Checking Abstract against IC/EC
 

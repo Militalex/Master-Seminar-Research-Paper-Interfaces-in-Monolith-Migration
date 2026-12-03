@@ -7,28 +7,23 @@
 )
 
 = Introduction
+In software engineering of large and complex business applications, the resulting software product is traditionally built as a single deployable unit. This kind of software organization is called a _monolithical arcitecture_ or short a _monolith_. @lewis2014Microservices @abgaz2023Decomposition
+
+These enterprise applications including their team management are traditionally organised around the following technical oriented layers: User-Interface (UI), Business-Logic (BL) and Database (DB) @lewis2014Microservices. The left-hand side of @fig:monolith_vs_microservices shows an illustration of an application build as monolith.
+
+Using a monolith, even for small adaptions to the software product are often leading to the involvement of all teams. The American computer scientist Melvin Conway has made an important observations which is stated in _Conway's Law_ quoted in @quote:conways_law @conwayConways.
+
+#include "../00 assets/figures/conways law.typ"
+
+#include "../00 assets/figures/monolith vs microservices.typ"
 
 #note[
   Traditionally, teams in Software Engineering of business applications are divided along technical capabilities.
 
-  According to Conway's Law, which is quoted in @quote:conways_law, the technically oriented team decomposition yields to the technically oriented decomposition of the software output, which is illustrated in figure @fig:monolith.
+  According to Conway's Law, which is quoted in @quote:conways_law, the technically oriented team decomposition yields to the technically oriented decomposition of the software output, which is illustrated in figure @fig:monolith_vs_microservices.
 
   #figure(
-    box(stroke: 1pt, inset: 1em, radius: 1em, fill: color.silver)[
-      "Any organization that designs a system (defined broadly) will produce a design whose structure is a copy of the organization's communication structure."
-    ],
-    kind: "quote",
-    supplement: [Quote],
-    caption: [Conway's Law quoted by Melvin Conway, 1968 @lewis2014Microservices]
-  ) <quote:conways_law>
-
-  #figure(
-    image("../00 assets/figures/Monolith.jpg", width: 90%),
-    caption: [Illustration of a business application built as a monolith. Original illustration from #citeauthor(<nockemann2025DomainDriven>).]
-  ) <fig:monolith>
-
-  #figure(
-    image("../00 assets/figures/Monoliths vs. Microservices.png", width: 75%),
+    image("../00 assets/images/Monoliths vs. Microservices.png", width: 75%),
     placement: auto,
     scope: "parent",
     caption: [Scaling and deploying of Monoliths and Microservices by #citeauthor(<lewis2014Microservices>)]
@@ -58,7 +53,7 @@
 
   As software become more and more complex these features are more and more less achieved due to the predominant implementation of _Monolithical Architectures_ @abgaz2023Decomposition.
 
-  _Monolithtical Architectures_ decompose the software according horizontal and technical oriented layers, which is illustrated in @fig:monolith. Between these layers are often lots of dependencies resulting in a loss of flexibility whenever the software have to be adapted hindering _deployability_ and _maintenance_. @lewis2014Microservices
+  _Monolithtical Architectures_ decompose the software according horizontal and technical oriented layers, which is illustrated in @fig:monolith_vs_microservices. Between these layers are often lots of dependencies resulting in a loss of flexibility whenever the software have to be adapted hindering _deployability_ and _maintenance_. @lewis2014Microservices
 
   Monoliths are traditionally built as a single unit which can only be deployed and scaled as single unit. Therefore the deployability and scalability using a Monolithical Architecture is limited. @abgaz2023Decomposition
   #todo[Letzten beiden Abschnitte anpassen]
@@ -76,7 +71,7 @@
   - each service may use different programming languages and technology stacks to fit their central business capability the best
 
   #figure(
-    image("/00 assets/figures/Monoliths vs. Microservices.png", width: 75%),
+    image("/00 assets/images/Monoliths vs. Microservices.png", width: 75%),
     caption: [Difference in scaling of monoliths and microservices. @lewis2014Microservices],
     placement: auto,
     scope: "parent"
@@ -88,7 +83,7 @@
   _Microservice Architectures_ seeks to overcome the shortcomings of monoliths and have therefore gained significant attraction @garriga2018Taxonomy @abgaz2023Decomposition. The core idea behind this novel kind of software organization is to decompose the software vertically along enterprise business capabilities as illustrated in @fig:microservices.
 
   #figure(
-    image("/00 assets/figures/Microservices.jpg", width: 80%),
+    image("/00 assets/images/Microservices.jpg", width: 80%),
     caption: [Illustration of a business application built as microservices. Original illustration from #citeauthor(<nockemann2025DomainDriven>).]
   ) <fig:microservices>
 

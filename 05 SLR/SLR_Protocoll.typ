@@ -11,14 +11,7 @@ The topic of this _Systematic-Literature Review (SLR)_ is: #quote(block: true)[
 ]
 
 = Research Questions
-#[
-  #set enum(numbering: "RQ1")
-  + Which methods and procedures exist for defining service interfaces after the service identification phase in the migration from monoliths to microservices?
-    - How are they implemented?
-    - Ho mature are they?
-  + Which types, patterns and metrics are used in the examined methods and procedures?
-  + How are the methods and procedures evaluated?
-]
+#include "/00 assets/figures/research_questions.typ"
 
 = Literature Search
 
@@ -305,17 +298,10 @@ The Search String for Springer had to be adapted, as no abstract search was poss
 A selected primary study must pass all Inclusion Criteria and does not fail any Exclusion Criteria.
 
 === Inclusion:
-- #mark(green)[(IC1)] The paper investigates the migration, decomposition, or modernization of a monolithic application into microservices.
-- #mark(green)[(IC2)] The paper contains information about microservices interfaces.
-- #mark(green)[(IC3)] The study addresses the identification, definition, design, derivation, or evaluation of microservice candidates after the decomposition step.
-- #mark(green)[(IC4)] The study provides sufficient information to answer at least one research question.
+#include "/00 assets/figures/inclusion criteria.typ"
 
 === Exclusion:
-- #mark(red)[(EC1)] The record is not a scientific contribution. Peer review is not required and grey literature is eligible.
-- #mark(red)[(EC2)] The record is a whole book, but single book chapters are allowed.
-- #mark(red)[(EC3)] The study does not concern migration from monoliths to microservices.
-- #mark(red)[(EC4)] The study does not mention interfaces or it only mentions them as technology (e.g. REST or API-Gateway) but don't address their identification, definition, design or evaluation.
-- #mark(red)[(EC5)] The full text is unavailable or does not provide enough information to assess eligibility.
+#include "/00 assets/figures/exclusion criteria.typ"
 
 = Screening Results
 == Refinement 1:  Packe alle Resultate zusammen und filter unvollständige Quellen und Duplikate heraus

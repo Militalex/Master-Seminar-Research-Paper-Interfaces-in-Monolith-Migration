@@ -5,13 +5,12 @@
     #grid(
       columns: (1fr, 0.775fr),
       gutter: 1em,
+      align: center + bottom,
       [
-        #set align(center)
         #image("/00 assets/images/Monolith.jpg", width: 80%)
         (a) Monolithical Architecture
       ],
       [
-        #set align(center)
         #image("/00 assets/images/Microservices.jpg", width: 80%)
         (b) Microservice Architecture
       ]
@@ -20,5 +19,7 @@
   ],
   placement: top,
   scope: "parent",
-  caption: [Difference between a _Monolithical Architecture_ _(left)_ and a _Microservice Architecture_ _(right)_. Original illustration by #citeauthor(<nockemann2025DomainDriven>).]
+  caption: [
+    Comparison between an enterprise application build using a _monolithical architecture (left)_ and a _microservice architecture (right)_. The monolith is split horizontally around technical oriented layers whereas using microservices the software is split vertically around business capabilities. The original illustrations were created by @nockemann2025DomainDriven.
+  ]
 ) <fig:monolith_vs_microservices>

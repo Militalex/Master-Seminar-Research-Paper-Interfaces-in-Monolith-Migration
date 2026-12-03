@@ -9,25 +9,40 @@
 = Introduction
 In software engineering of large and complex business applications, the resulting software product is traditionally built as a single deployable unit. This kind of software organization is called a _monolithical arcitecture_ or short a _monolith_. @lewis2014Microservices @abgaz2023Decomposition
 
-These enterprise applications including their team management are traditionally organised around the following technical oriented layers: User-Interface (UI), Business-Logic (BL) and Database (DB) @lewis2014Microservices. The left-hand side of @fig:monolith_vs_microservices shows an illustration of an application build as monolith.
+This kind of enterprise applications including their team management are traditionally organised around the technical oriented layers: User-Interface (UI), Business-Logic (BL) and Database (DB) @lewis2014Microservices. The left-hand side of @fig:monolith_vs_microservices shows an illustration of an application build as monolith.
 
-Using a monolith, even for small adaptions to the software product are often leading to the involvement of all teams. The American computer scientist Melvin Conway has made an important observations which is stated in _Conway's Law_ quoted in @quote:conways_law @conwayConways.
+Using a monolith, even for small adaptions to the software product are often leading to the involvement of all teams. The American computer scientist Melvin Conway has made an important observations which is stated in _Conway's Law_ quoted in @quote:conways_law @conwayConways. Thus, the communication structures of the underlying teams tend to become mirrored in the resulting software product itself.
 
 #include "../00 assets/figures/conways law.typ"
 
+As consequence, when monoliths grow large and become more complex, they often result in software products being _highly coupled_ and _less cohesive_. _High coupling_ means that internal software components have many dependencies to other components and _low cohesion_ means that a component does not hav a single responsibility and might be responsible for several aspects. In other words the software logic will become scattered among the whole software product itself. As a result, desired qualities such as _scalability_, _maintainability_ and _deployability_ suffer. @lewis2014Microservices @abgaz2023Decomposition
+
+The _microservice architecture_ or short _microservices_ focus on addressing the above mentioned downsides of monoliths. As illustrated in @fig:monolith_vs_microservices on the right-hand side, microservices favor decomposing systems into several, relatively small components which are organized around business capabilities. Each component shall be implemented as a single deployable unit and can be maintained and scaled individually. @lewis2014Microservices @abgaz2023Decomposition
+
+Companies who have invested in a monolith which has became large and complex by time, might consider migrating their software into fully functional microservices @abgaz2023Decomposition. However, migrating a monolith to microservices is a resource-intensive task which involves identification of service boundaries, decomposing the monolith and packaging of identified candidates into self-contained microservices using a defined Application Programming Interface (API).
+
+The authors #citeauthor(<trabelsi2025Systematic>) acknowledge that some phases such as the identification of services within a monolith and its decomposition have been extensively studied whereas other phases like the packaging of microservices and generating necessary code for interfaces and APIs are less intensively studied.
+
 #include "../00 assets/figures/monolith vs microservices.typ"
 
-#note[
-  Traditionally, teams in Software Engineering of business applications are divided along technical capabilities.
+#todo[Improve Background section:\ What is the current state of research in a nutshell?\ Which SLR's do exist (in a nutshell too)?]
 
-  According to Conway's Law, which is quoted in @quote:conways_law, the technically oriented team decomposition yields to the technically oriented decomposition of the software output, which is illustrated in figure @fig:monolith_vs_microservices.
+So far, no further SLR was found that only focus on service interfaces and API's inside the monolith-to-microservice migration context even though the definition and implementation of interfaces of resulting microservice candidates after the monolith's decomposition is an important step towards fully functional microservices. It was more often observed that research might only shortly mention some desired aspects about interfaces without a dedicated focus.
 
-  #figure(
-    image("../00 assets/images/Monoliths vs. Microservices.png", width: 75%),
-    placement: auto,
-    scope: "parent",
-    caption: [Scaling and deploying of Monoliths and Microservices by #citeauthor(<lewis2014Microservices>)]
-  ) <fig:monolith_and_microservices>
+Therefore, this work is seeking to conduct a _Systematic Literature Review (SLR)_ to shed light on the interface aspect during the monolith-to-microservice migration context by answering the following research questions:
+
+#include "/00 assets/figures/research_questions.typ"
+
+#todo[
+  == Methodoloy section
+  - How the SLR was done?
+  - How many primary studies found?
+
+  == Results section
+  - What are the main results?
+
+  == Paper Overview section
+  - How is the paper structured?
 ]
 
 = Background and Related Work
@@ -71,7 +86,7 @@ Using a monolith, even for small adaptions to the software product are often lea
   - each service may use different programming languages and technology stacks to fit their central business capability the best
 
   #figure(
-    image("/00 assets/images/Monoliths vs. Microservices.png", width: 75%),
+    image("/00 assets/images/Scaling of monoliths and microservices.png", width: 75%),
     caption: [Difference in scaling of monoliths and microservices. @lewis2014Microservices],
     placement: auto,
     scope: "parent"

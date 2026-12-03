@@ -87,16 +87,6 @@
   }
 ]
 
-// Quotes
-#let blockQuote(textColor: black, marks: "\"", italic: true, dist: 0em, quote) = align(center)[
-  #v(dist)
-  #if italic {
-    [#mark(textColor)[_#marks#quote#marks _]]
-  } else {
-    mark(textColor)[#marks#quote#marks]
-  }
-  #v(dist)
-]
 
 //Boxen
 #let stBox(width: auto, height: auto, fill: rgb("#ffffff00"), inset: 0em, alignment: left, body) = block(
@@ -108,13 +98,36 @@
   stroke: border,
 )[#align(alignment)[#body]]
 
-#let centering(body) = align(center)[#body]
+#let contentBox(fill: backColor, alignment: left, body, width: 100%, inset: 0.75em) = stBox(width: width, inset: inset, fill: fill, alignment: alignment)[#body]
 
 #let imgBox(inset: 0.25em, alignment: center, body) = {
   align(alignment)[
     #stBox(inset: inset)[#body]
   ]
 }
+
+// Quotes
+#let blockQuote(textColor: black, marks: "\"", bold: true, italic: true, dist: 0em, author: none, box: false, quote) = align(center)[
+  #v(dist)
+  #let content = {
+    if italic {
+      [#mark(textColor, bold: bold)[_#marks #quote #marks _]]
+    } else {
+      mark(textColor, bold: bold)[#marks #quote #marks]
+    }
+    if author != none {
+      align(right, [#author])
+    }
+  }
+
+  #if box {
+    contentBox(alignment: center, content)
+  } else {
+    content
+  }
+
+  #v(dist)
+]
 
 // Antwort Umgebungen
 #let karos(height, task: "", alignment: left, inset: 0.5em, ..body) = {
@@ -245,8 +258,6 @@
     )
   ]
 }
-
-#let contentBox(fill: backColor, alignment: left, body, width: 100%, inset: 0.75em) = stBox(width: width, inset: inset, fill: fill, alignment: alignment)[#body]
 
 // Antwortlinie
 #let answer(hoehe: auto, color: blue, ..body) = {

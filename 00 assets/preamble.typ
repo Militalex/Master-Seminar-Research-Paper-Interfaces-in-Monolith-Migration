@@ -11,6 +11,7 @@
 #let template-setup(
   doc-title: [Beispiel Titel: Bitte anpassen],
   render-notes: true,
+  render-todos: true,
   doc-authors: (
     (
       name: "Alexander Ley",
@@ -44,5 +45,6 @@
   )
 
   render-notes-state.update(render-notes)
+  render-todos-state.update(render-todos)
   body
 }

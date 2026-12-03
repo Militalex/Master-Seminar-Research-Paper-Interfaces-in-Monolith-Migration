@@ -34,6 +34,7 @@
 
 // Notes and Todos
 #let render-notes-state = state("render-notes", true)
+#let render-todos-state = state("render-todo", true)
 #let note(body) = context {
   if render-notes-state.get() {
     text(fill: darkRed)[#v(1em)*NOTES:*\ #body]
@@ -42,7 +43,7 @@
   }
 }
 #let todo(body) = context {
-  if render-notes-state.get() {
+  if render-todos-state.get() {
     text(fill: purple)[*< TODO: #body >*]
   } else {
     []

@@ -2,7 +2,11 @@
 #import "template-Functions-V1.3a.typ": *
 
 // Own Commands
-#let citeauthor(cite-label) = cite(cite-label, form: "prose")
+#let citeauthor(cite-label) = {
+  cite(cite-label, form: "author", style: "apa")
+  h(0.1em)
+  cite(cite-label, form: "normal")
+}
 
 #let template-setup(
   doc-title: [Beispiel Titel: Bitte anpassen],

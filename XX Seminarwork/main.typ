@@ -29,9 +29,9 @@ The authors #citeauthor(<trabelsi2025Systematic>) acknowledge that some phases s
 
 So far, no further SLR was found that only focus on service interfaces and API's inside the monolith-to-microservice migration context even though the definition and implementation of interfaces of resulting microservice candidates after the monolith's decomposition is an important step towards fully functional microservices. It was more often observed that research might only shortly mention some desired aspects about interfaces without a dedicated focus.
 
-Therefore, this work is seeking to conduct a _Systematic Literature Review (SLR)_ to shed light on the interface aspect during the monolith-to-microservice migration context by answering the following research questions:
+Therefore, this work is seeking to conduct a _Systematic Literature Review (SLR)_ to shed light on the interface aspect during the monolith-to-microservice migration context by answering the research question in @table:research_questions.
 
-#include "/00 assets/figures/research_questions.typ"
+#include "/00 assets/figures/research questions.typ"
 
 #todo[
   == Methodoloy section

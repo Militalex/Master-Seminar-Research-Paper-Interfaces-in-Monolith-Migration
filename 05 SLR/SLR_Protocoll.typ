@@ -11,7 +11,7 @@ The topic of this _Systematic-Literature Review (SLR)_ is: #quote(block: true)[
 ]
 
 = Research Questions
-#include "/00 assets/figures/research_questions.typ"
+#include "/00 assets/figures/research questions.typ"
 
 = Literature Search
 

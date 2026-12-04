@@ -9,7 +9,7 @@
 = Introduction
 In software engineering of large and complex business applications, the resulting software product is traditionally built as a single deployable unit. This kind of software organization is called a _monolithical arcitecture_ or short a _monolith_. @lewis2014Microservices @abgaz2023Decomposition
 
-This kind of enterprise applications including their team management are traditionally organised around the technical oriented layers: User-Interface (UI), Business-Logic (BL) and Database (DB) @lewis2014Microservices. The left-hand side of @fig:monolith_vs_microservices shows an illustration of an application build as monolith.
+This kind of enterprise applications including their team management are traditionally organised around the technical oriented layers: (1) _User-Interface (UI)_, (2) _Business-Logic (BL)_ and (3) _Database (DB)_ @lewis2014Microservices. The left-hand side of @fig:monolith_vs_microservices shows an illustration of an application build as monolith.
 
 Using a monolith, even for small adaptions to the software product are often leading to the involvement of all teams. The American computer scientist Melvin Conway has made an important observations which is stated in _Conway's Law_ quoted in @quote:conways_law @conwayConways. Thus, the communication structures of the underlying teams tend to become mirrored in the resulting software product itself.
 
@@ -183,7 +183,12 @@ Therefore, this work is seeking to conduct a _Systematic Literature Review (SLR)
 == Existing SLR's
 
 = Methods
-#todo[Mehr in SLR-Methodik einlesen]
+This works seeks to answer the in @table:research_questions stated research questions by applying a _Systematic Literature Review (SLR)_ which is a standardized and repeatable procedure in research proposed by #citeauthor(<kitchenham2004Procedures>).
+
+The SLR methodology invented by #citeauthor(<kitchenham2004Procedures>) is divided into three phases: (1) Planning Phase, (2) Conducting Phase and (3) Reporting Phase.
+
+== Planning Phase
+Before a SLR can be performed it is necessary to confirm the need for such a review inside the research community. In order to achieve this a minor AI-guided literature review was performed using subject specific keywords such as _monolith_, _microservice_, _migration_.
 
 #note[
   == Planning Phase

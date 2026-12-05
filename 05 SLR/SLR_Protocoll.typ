@@ -80,17 +80,7 @@ The topic of this _Systematic-Literature Review (SLR)_ is: #quote(block: true)[
 
 == Searches after 07.10.2026 at ACM
 *Idea:* Microservice, Monolith and Migration in Abstract and Interfaces Aspects Full-Text Search
-#contentBox[
-  ```yasm
-  [[Abstract: microservice*] OR [Abstract: micro-service*] OR [Abstract: micro service*]]
-  AND
-  [[Abstract: monolith*] OR [Abstract: legacy system*] OR [Abstract: legacy software*] OR [Abstract: legacy application*]]
-  AND
-  [[Abstract: migrat*] OR [Abstract: decompos*] OR [Abstract: moderniz*] OR [Abstract: refactor*] OR [Abstract: transformation] OR [Abstract: reengineering]]
-  AND
-  [[All: service interface*] OR [All: service contract*] OR [All: api design] OR [All: api specification] OR [All: api contract*] OR [All: interface design] OR [All: interface specification] OR [All: interface selection] OR [All: endpoint design] OR [All: service boundar*] OR [All: communication pattern*]]
-  ```
-]
+#include "../00 assets/figures/first search string.typ"
 - 85 results (07.10.2026)
 - 89 results (28.10.2026)
 - 89 results (04.11.2026)

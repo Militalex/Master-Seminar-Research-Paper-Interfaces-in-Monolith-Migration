@@ -2,7 +2,9 @@
 
 #show: template-setup.with(
   doc-title: [Interface Design after Monolith Decomposition during the Migration to Microservices:\ A Systematic Literature Review],
-  doc-abstract: lorem(200),
+  doc-abstract: [
+    
+  ],
   render-notes: true,
 )
 
@@ -180,7 +182,7 @@ Therefore, this work is seeking to conduct a _Systematic Literature Review (SLR)
 
 == Microservice Interfaces
 
-== Existing SLR's
+== Existing SLR's <sec:existing_slrs>
 
 = Methods
 This works seeks to answer the in @table:research_questions stated research questions by applying a _Systematic Literature Review (SLR)_ which is a standardized and repeatable procedure in research proposed by #citeauthor(<kitchenham2004Procedures>).
@@ -188,7 +190,21 @@ This works seeks to answer the in @table:research_questions stated research ques
 The SLR methodology invented by #citeauthor(<kitchenham2004Procedures>) is divided into three phases: (1) Planning Phase, (2) Conducting Phase and (3) Reporting Phase.
 
 == Planning Phase
-Before a SLR can be performed it is necessary to confirm the need for such a review inside the research community. In order to achieve this a minor AI-guided literature review was performed using subject specific keywords such as _monolith_, _microservice_, _migration_.
+Before a SLR can be performed it is necessary to confirm the need for such a review inside the research field. In order to achieve this a first AI-guided literature review with _backwards snowballing_ was performed. _Backwards snowballing_ is the procedure to find literature using the references of already found literature @wohlin2014Guidelines. Because SLRs cover typically other relevant reviews, all relevant SLR-Literature could be obtained applying the above mentioned procedure. The resulting and most relevant reviews are presented in @sec:existing_slrs.
+
+=== Examining the research landscape
+To examine the research landscape, an iterative search on the _ACM Digital Library_ was performed by constructing first Search Strings.
+
+#note[
+  - AI was helpful to supply Search Strings with synonym keywords
+    - seems like research field may be scattered over several keyword synonyms
+  - the in @fig:first_search_string presented Search String was the first search string that yielded to satisfying amount of results.
+  - while examining literature abstracts, it was noticed that relevant literature often mentions microservice, monolith and migration keywords in abstracts whereas interface aspects may occur everywhere
+
+  #include "/00 assets/figures/first search string.typ"
+]
+
+=== Search Strings
 
 #note[
   == Planning Phase

@@ -1,3 +1,15 @@
+#pagebreak()
+
+#set page(columns: 1)
+
+= Appendix <sec:appendix>
+
+== Search Setup <sec:appendix_search_setup>
+The following table presents the final search strings which were used in the SLR. It was decided to distinguish between a precise _Abstract-Search_ and a sensitive _Full-Text-Search_ where only the interface aspects are toggled between abstract-only and full-text.
+
+#include "/00 assets/figures/search strings.typ"
+
+/*
 #[
 #set list(spacing: 1em)
 
@@ -26,3 +38,4 @@
 - #link("https://link.springer.com/conference/itng")[International Conference on Information Technology-New Generations (ITNG)]
 
 ]
+*/

@@ -3,7 +3,7 @@
 #show: template-setup.with(
   doc-title: [Interface Design after Monolith Decomposition during the Migration to Microservices:\ A Systematic Literature Review],
   doc-abstract: [
-    
+
   ],
   render-notes: false,
 )
@@ -179,71 +179,97 @@ This study therefore conducts a _systematic literature review (SLR)_ to examine 
 
 == Existing SLR's <sec:existing_slrs>
 
-= Methods
-This works seeks to answer the in @table:research_questions stated research questions by applying a _Systematic Literature Review (SLR)_ which is a standardized and repeatable procedure in research proposed by #citeauthor(<kitchenham2004Procedures>).
+= Methodoloy
+This study addresses the research questions in @table:research_questions through a _systematic literature review (SLR)_. It follows the standardized and repeatable procedure described by #citeauthor(<kitchenham2004Procedures>), which is divided into three phases: (1) Planning, (2) Conducting, and (3) Reporting.
 
-The SLR methodology invented by #citeauthor(<kitchenham2004Procedures>) is divided into three phases: (1) Planning Phase, (2) Conducting Phase and (3) Reporting Phase.
+All phases were conducted by one master's student in computer science at Bonn-Rhein-Sieg University of Applied Sciences as part of a required master's seminar.
 
 == Planning Phase
-Before a SLR can be performed it is necessary to confirm the need for such a review inside the research field. In order to achieve this a first AI-guided literature review with _backwards snowballing_ was performed. _Backwards snowballing_ is the procedure to find literature using the references of already found literature @wohlin2014Guidelines. Because SLRs cover typically other relevant reviews, all relevant SLR-Literature could be obtained applying the above mentioned procedure. The resulting and most relevant reviews are presented in @sec:existing_slrs.
+Before conducting an SLR, the need for a new review should be assessed. To explore the field and locate related reviews, an initial AI-guided literature search was performed, followed by _backward snowballing_: identifying potentially relevant studies by examining the references of studies already found @wohlin2014Guidelines. This exploratory step informed the assessment of the review's need. The most relevant reviws identified are discussed in @sec:existing_slrs.
 
-=== Examining the research landscape
-To examine the research landscape, an iterative search on the _ACM Digital Library_ was performed by constructing first Search Strings.
+To further examine the research landscape and assess whether sufficient literature might be available to answer the research questions, an iterative search was conducted in the _ACM Digital Library_ while constructing initial search strings.
 
-#note[
-  - AI was helpful to supply Search Strings with synonym keywords
-    - seems like research field may be scattered over several keyword synonyms
-  - the in @fig:first_search_string presented Search String was the first search string that yielded to satisfying amount of results.
-  - while examining literature abstracts, it was noticed that relevant literature often mentions microservice, monolith and migration keywords in abstracts whereas interface aspects may occur everywhere
+DeepSeek AI#footnote[The exact model could not be determined.] helped identify synonyms for the searchh strings. During this exploratory search, relevant studies were observed to mention monolith, microservice and migration concepts in their abstracts, while discussion of interface related aspects could only appear in the full text. The initial search string shown in @fig:first_search_string was designed to reflect this pattern and returned 85 Records.
 
-  #include "/00 assets/figures/first search string.typ"
+#include "/00 assets/figures/first search string.typ"
+
+To obtain a first indication of whether the 85 records might contain enough information to address the research questions, an AI-assisted categorization was performed using the same AI service as mentioned before. The results are shown in @fig:first_ai_cat. A record was classified as a (A) primary study if it appeared to make a substantive contribution concerning interfaces relevant to the research questions, or as a (B) borderline study if it addressed interface aspects only in passing. When there was uncertainty between the categories (B) and (C), the AI assigned category (B).
+
+These preliminary results suggest that there may be enough literature to proceed with the SLR. This AI-assisted categorization served only as initial estimate. The following subsections describes how the SLR is conducted.
+
+== Conducting Phase
+After the need for the SLR  and the availability of relevant literature was confirmed., the review proceed with searches across selected digital libraries. Records were then collected, deduplicated, and assessed against the inclusion and exclusion criteria.
+
+#include "/00 assets/figures/first ai categorization.typ"
+
+=== Search Setup <sec:search_setup>
+The final search strategy was based on the approach illustrated in @fig:first_search_string. It searches for monolith, microservice, and migration terms in abstracts, while interface-related terms were searched across the full text.
+
+This sensitive search was combined with a more precise search that also restricted interface-related terms to abstracts. The two searches were intended to identify and access primary student more easily and faster without retaining potentially relevant borderline studies.
+
+In this paper, the precise strategy is called the _abstract search_ and the sensitive strategy the _full-text search_. Only the search fields used for the interface-related terms were toggled between abstract-only and full-text search.
+
+In the following paper the precise search strategy will be called _Abstract -Search_ and the sensitive strategy will be called _Full-Text-Search_ where it is important to note, that only the interface keywords are toggled between abstract-only and full-text-search.
+
+The complete search setup, including the exact search strings, is provided in @sec:appendix_search_setup.
+
+=== Used Digital Libraries
+The final searches were conducted using the _ACM Digital Library#footnote[#customLink("https://dl.acm.org/")[https://dl.acm.org/]]_ and _IEEE Xplore#footnote[#customLink("https://ieeexplore.ieee.org/Xplore/home.jsp")[https://ieeexplore.ieee.org/Xplore/home.jsp]]_.
+
+_Springer#footnote[#customLink("https://link.springer.com/")[https://link.springer.com/]]_ was also considered because it returned promising results during exploration. However, its search interface did not allow terms to be restricted to abstracts, which resulted in many records outside the scope of this review. Rather than conduct a separate search using Springer, the ACM abstract search was extended to the _ACM Guide to Computing Literature_.
+
+Compared with the _ACM Full-Text collection_, the Guide provides broader bibliographic coverage and includes records discoverable through other digital libraries, including Springer and provides abstracts rather than full text. This offered a practical compromise: the search could be extended to encompass multiple digital libraries without a dedicated search and circumvent Springer's missing feature to restrict keywords to abstracts.
+
+=== Refinement Setup
+After the searches described in @sec:search_setup, the records passed through the following refinement steps:
+
+#[
+  #set enum(numbering: num => {
+    [*Ref. #num:*]
+  })
+  1. Merge the search results and remove duplicates.
+  2. Screen titles against the inclusion and exclusion criteria (ICs/ECs).
+  3. Screen abstracts against the ICs/ECs.
+  4. Screen introductions/conclusions against the ICs/ECs.
+  5. Read the full text and make a final eligibility decision.
+  6. Perform snowballing and assess the resulting records through refinement steps 1-5.
 ]
 
-=== Search Strings
+The flow chart in @fig:refinement_setup summarizes the refinement process, including the results at each stage.
+The records were managed using the reference manager Zotero#footnote[#customLink("https://www.zotero.org/")[https://www.zotero.org/]].
 
-#note[
-  == Planning Phase
-  - Identify the need for a review and the development of a review protocol
-    - leading to the development of research questions
+#todo[Clarify whether a separate quality step was performed; if not, explain why no such step was included.]
 
-  === Identify the Need for an SLR
-  - Explain why your SLR is necessary?
-  - Which gap does it close?
-  - Which other Literature does exist (only coarse, in a nutshell, not detailed)?
-  - Why would be an SLR beneficial for your area?
+=== Inclusion and Exclusion Criteria
+The following inclusion and exclusion criteria were applied during the refinement steps:
 
-  === Specifying the Research questions
-  - What are your research questions?
+#include "/00 assets/figures/inclusion criteria.typ"
+#include "/00 assets/figures/exclusion criteria.typ"
 
-  === Defining and Evaluating the Review Protocol
-  - Where and who has performed the SLR? Which university?
-    - Who lead the SLR, who wrote the protocol and who performed the Evaluations?
-  - What are your IC and ECs?
+A study was eligible only if it met all inclusion criteria and none of the exclusion criteria.
 
-  == Review Phase
+=== Data Extraction
 
-  === Selection of Primary Studies
-  - Talk about your identified Keywords.
-    - What were your initial keywords? What synonyms did you found?
-  - Which Search Strings did you used?
-  - Explain how you selected the studies. Which inner phases and refinements the studies went through?
-  - What happened during the semester? Which meetings, how often you have meet with the supervisor?
-  - Explain _Snowballing_. What iterations did you do applying snowballing?
-  - How many Paper are included thank to snowballing
-  - Provide a figure showing the progress the paper went through and show how many are discarded in each step.
-  - Provide a table with all selected studies, including title, number, Type, Year and so on...
-
-  === Analysis of the Data
-  - Explain how you extracted the Data. Which Tools did you use?
-  - What Data did you extract?
-  - Which data was obvious and inviolable?
+#todo[
+  - Describe how data were extracted and which tools were used.
+  - Specify the data items recorded from each included study.
+  - Explain how ambiguous or missing data were handled.
 ]
+
+== Reporting Phase
+In the reporting phase, data extracted from the primary studies are synthesized and presented in an accessible form, including visualizations such as flow charts and bar charts.
 
 = Results
-
+#include "/00 assets/figures/refinement setup.typ"
+#include "/00 assets/figures/other sources chart.typ"
+#include "/00 assets/figures/refinement 1 chart.typ"
 #note[
   Present the Results of your Literature Review
-  == Stats over the selected studies
+
+  == Results of the Refinements
+  The bar chart in @fig:refinement_1_results illustrates the search results per used digital library whereas it also includes the results of the first refinement step which is discussed in the next subsection. The chart in @fig:other_sources shows the distribution of other sources of the ACM Abstract-Search using the above mentioned _ACM Guide to Computing Literature_.
+
+  == Stats over the primary studies
   === Temporal distribution of the studies
   - Provide a stats about paper per year
 

@@ -5,46 +5,46 @@
   doc-abstract: [
     
   ],
-  render-notes: true,
+  render-notes: false,
 )
 
 = Introduction
-In software engineering of large and complex business applications, the resulting software product is traditionally built as a single deployable unit. This kind of software organization is called a _monolithical arcitecture_ or short a _monolith_. @lewis2014Microservices @abgaz2023Decomposition
+In software engineering of business applications, the resulting software product have traditionally been built as a single deployable unit. This architectural style is known as _monolithic architecture_, or simply a _monolith_. @lewis2014Microservices @abgaz2023Decomposition
 
-This kind of enterprise applications including their team management are traditionally organised around the technical oriented layers: (1) _User-Interface (UI)_, (2) _Business-Logic (BL)_ and (3) _Database (DB)_ @lewis2014Microservices. The left-hand side of @fig:monolith_vs_microservices shows an illustration of an application build as monolith.
+Such applications have often been organised around technical layers, such as _user interface (UI)_, _business logic_ and _database_ @lewis2014Microservices. The left-hand side of @fig:monolith_vs_microservices illustrates an application build as a monolith.
 
-Using a monolith, even for small adaptions to the software product are often leading to the involvement of all teams. The American computer scientist Melvin Conway has made an important observations which is stated in _Conway's Law_ quoted in @quote:conways_law @conwayConways. Thus, the communication structures of the underlying teams tend to become mirrored in the resulting software product itself.
+Even small changes to a monolith can require the coordination across multiple teams which is relevant to _Conway's Law_ quoted in @quote:conways_law. _Conway's Law_ states that the structure of a system tends to reflect the communication structure of the organization that designs it.
 
 #include "../00 assets/figures/conways law.typ"
 
-As consequence, when monoliths grow large and become more complex, they often result in software products being _highly coupled_ and _less cohesive_. _High coupling_ means that internal software components have many dependencies to other components and _low cohesion_ means that a component does not hav a single responsibility and might be responsible for several aspects. In other words the software logic will become scattered among the whole software product itself. As a result, desired qualities such as _scalability_, _maintainability_ and _deployability_ suffer. @lewis2014Microservices @abgaz2023Decomposition
+As monoliths grow in size and complexity, their inner components can become highly coupled and have low cohesion. _High coupling_ means that components depend heavily on one another, while _low cohesion_ means that a component does not fullfil a single responsibility but groups several together. These properties can make changes more difficult and can negatively affect desired qualities such as _scalability_, _maintainability_ and _deployability_. @lewis2014Microservices @abgaz2023Decomposition
 
-The _microservice architecture_ or short _microservices_ focus on addressing the above mentioned downsides of monoliths. As illustrated in @fig:monolith_vs_microservices on the right-hand side, microservices favor decomposing systems into several, relatively small components which are organized around business capabilities. Each component shall be implemented as a single deployable unit and can be maintained and scaled individually. @lewis2014Microservices @abgaz2023Decomposition
+The _microservice architectural_ style, or simply _microservices_, aims to address the above mentioned limitations. As illustrated on the right-hand side of @fig:monolith_vs_microservices, it decompose a system into relatively small services organized around business capabilities. Each component is intended to be independently deployable and capable of being maintained and scaled individually. @lewis2014Microservices @abgaz2023Decomposition
 
-Companies who have invested in a monolith which has became large and complex by time, might consider migrating their software into fully functional microservices @abgaz2023Decomposition. However, migrating a monolith to microservices is a resource-intensive task which involves identification of service boundaries, decomposing the monolith and packaging of identified candidates into self-contained microservices using a defined Application Programming Interface (API).
+Organizations with a large and complex monolith may consider migrating it to a microservice architecture @abgaz2023Decomposition. However, this migration is a resource-intensive task: it involves identifying service boundaries and decomposing the monolith, then packaging service candidates into deployable services with defined interfaces, commonly exposed through application programming interfaces (APIs).
 
-The authors #citeauthor(<trabelsi2025Systematic>) acknowledge that some phases such as the identification of services within a monolith and its decomposition have been extensively studied whereas other phases like the packaging of microservices and generating necessary code for interfaces and APIs are less intensively studied.
+According to #citeauthor(<trabelsi2025Systematic>) some migration phases, including service identification and decomposition, have received more research attention than later activities such as packaging service candidates and generating the code needed for their interfaces and APIs.
 
 #include "../00 assets/figures/monolith vs microservices.typ"
 
-#todo[Improve Background section:\ What is the current state of research in a nutshell?\ Which SLR's do exist (in a nutshell too)?]
+#todo[Complete the research-background overview: summarize the state of research and the scope and findings of the relevant SLRs.]
 
-So far, no further SLR was found that only focus on service interfaces and API's inside the monolith-to-microservice migration context even though the definition and implementation of interfaces of resulting microservice candidates after the monolith's decomposition is an important step towards fully functional microservices. It was more often observed that research might only shortly mention some desired aspects about interfaces without a dedicated focus.
+An initial search for related reviews conducted of this study did not identify an dedicated SLR focusing on service interfaces in the context of monolith-to-microservice migration. Defining and implementing interfaces for service candidates is an important step in making those candidates functional microservices. However, the literature identified so far appears to mention interface-related aspects more often in passing than to examine them as a primary focus. #todo[Support this research-gap statement with the completed review of related SLRs.]
 
-Therefore, this work is seeking to conduct a _Systematic Literature Review (SLR)_ to shed light on the interface aspect during the monolith-to-microservice migration context by answering the research question in @table:research_questions.
+This study therefore conducts a _systematic literature review (SLR)_ to examine interface design during the monolith-to-microservice migration. It addresses the research questions presented in @table:research_questions.
 
 #include "/00 assets/figures/research questions.typ"
 
 #todo[
-  == Methodoloy section
-  - How the SLR was done?
-  - How many primary studies found?
+  == Methodology section
+  - Summarize how the SLR was conducted.
+  - Report the number of included primary studies.
 
   == Results section
-  - What are the main results?
+  - Summarize the main findings.
 
-  == Paper Overview section
-  - How is the paper structured?
+  == Paper structure
+  - Briefly describe the organization of the paper.
 ]
 
 = Background and Related Work
@@ -97,12 +97,7 @@ Therefore, this work is seeking to conduct a _Systematic Literature Review (SLR)
   === Microservice Architecture
   Due to the downsides of Monolithtical Architectures, researchers has reached out to other software paradigms @daoud2020Automatic.
 
-  _Microservice Architectures_ seeks to overcome the shortcomings of monoliths and have therefore gained significant attraction @garriga2018Taxonomy @abgaz2023Decomposition. The core idea behind this novel kind of software organization is to decompose the software vertically along enterprise business capabilities as illustrated in @fig:microservices.
-
-  #figure(
-    image("/00 assets/images/Microservices.jpg", width: 80%),
-    caption: [Illustration of a business application built as microservices. Original illustration from #citeauthor(<nockemann2025DomainDriven>).]
-  ) <fig:microservices>
+  _Microservice Architectures_ seeks to overcome the shortcomings of monoliths and have therefore gained significant attraction @garriga2018Taxonomy @abgaz2023Decomposition. The core idea behind this novel kind of software organization is to decompose the software vertically along enterprise business capabilities as illustrated in @fig:monolith_vs_microservices.
 
   #citeauthor(<lewis2014Microservices>) described the _Microservice Architecture_ as follows: #quote(block: true)[
     "The microservice architectural style is an approach to developing a single application as a suite of small services, each running in its own process and communicating with lightweight mechanisms, often an HTTP resource API [today often a RESTful API @garriga2018Taxonomy]. These services are built around business capabilities and independently deployable by fully automated deployment machinery. There is a bare minimum of centralized management of these services, which may be written in different programming languages and use different data storage technologies."
@@ -171,7 +166,7 @@ Therefore, this work is seeking to conduct a _Systematic Literature Review (SLR)
    === Migration Strategies (according #citeauthor(<abdellatif2021taxonomy>))
   The authors #citeauthor(<abdellatif2021taxonomy>) suggest three general strategies of migrating a legacy system into a SOA: _top-down-_, _bottom-up-_ and _hybrid strategies_
 
-  #include "../00 assets/mindmaps/Migration Strategies according Abdellatif.typ"
+  //#include "../00 assets/mindmaps/Migration Strategies according Abdellatif.typ"
 
   === Domain-Driven Design (DDD)
   #todo[DDD Buch verwenden und referenzieren]

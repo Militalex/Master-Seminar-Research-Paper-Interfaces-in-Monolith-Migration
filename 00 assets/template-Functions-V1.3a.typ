@@ -654,7 +654,7 @@
     let legend-grid = contentBox(width: auto, inset: 0.5em, alignment: center, fill: aqua.lighten(75%),
       grid(
         columns: (auto, auto),
-        align: center + horizon,
+        align: left + horizon,
         column-gutter: 0.5em,
         row-gutter: 0.5em,
         ..legend-cells,

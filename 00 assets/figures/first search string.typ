@@ -12,8 +12,9 @@
     [[All: service interface*] OR [All: service contract*] OR [All: api design] OR [All: api specification] OR [All: api contract*] OR [All: interface design] OR [All: interface specification] OR [All: interface selection] OR [All: endpoint design] OR [All: service boundar*] OR [All: communication pattern*]]
     ```
   ],
+  placement: top,
   kind: image,
   caption: [
-    The first search string, which returned 89 results in the ACM Digital Library on 4 November 2026. This search string searches microservice, monolith and migration keywords in the abstract whereas interface aspects are allowed to occur everywhere.
+    The first search string returned 85 results in the ACM Digital Library on 7th October 2026. The search string examines microservice, monolith and migration keywords in the abstract whereas interface aspects are allowed to occur everywhere.
   ]
 ) <fig:first_search_string>

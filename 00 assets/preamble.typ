@@ -46,6 +46,25 @@
     figure-supplement: doc-figure-supplement,
   )
 
+  show ref: it => {
+    let el = it.element
+    if el == none or el.func() != heading or it.supplement != auto {
+      return it
+    }
+
+    let previous-headings = query(
+      heading.where(level: 1).before(el.location(), inclusive: true)
+    )
+    let parent = previous-headings.last()
+
+    if parent != none and parent.body == [Appendix] and el.level == 2 {
+      let appendix-number = counter(heading).at(el.location()).last()
+      link(el.location(), [Appendix #numbering("A", appendix-number)])
+    } else {
+      it
+    }
+  }
+
   render-notes-state.update(render-notes)
   render-todos-state.update(render-todos)
   body

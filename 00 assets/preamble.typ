@@ -42,7 +42,7 @@
     authors: doc-authors,
     index-terms: doc-index-terms,
     abstract: doc-abstract,
-    bibliography: bibliography(bib-path, style: bib-style),
+    //bibliography: bibliography(bib-path, style: bib-style),
     figure-supplement: doc-figure-supplement,
   )
 

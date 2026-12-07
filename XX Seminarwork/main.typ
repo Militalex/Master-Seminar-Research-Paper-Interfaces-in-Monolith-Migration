@@ -261,5 +261,6 @@ To examine the research landscape, an iterative search on the _ACM Digital Libra
 
 = Conclusion
 
-= Appendix
+#bibliography("/00 assets/refs.bib", style: "ieee", title: [References])
+
 #include "appendix.typ"

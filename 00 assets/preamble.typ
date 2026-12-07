@@ -28,6 +28,8 @@
   bib-style: "ieee",
   body
 ) = {
+  set page(header: counter(footnote).update(0))
+
   // Verringert den vertikalen Abstand für alle Block-Zitate
   show quote.where(block: true): set block(
     above: 1.5em,

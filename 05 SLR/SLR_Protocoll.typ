@@ -287,10 +287,10 @@ The Search String for Springer had to be adapted, as no abstract search was poss
 == Inclusion and Exclusion Criteria
 A selected primary study must pass all Inclusion Criteria and does not fail any Exclusion Criteria.
 
-=== Inclusion:
+=== Inclusion
 #include "/00 assets/figures/inclusion criteria.typ"
 
-=== Exclusion:
+=== Exclusion
 #include "/00 assets/figures/exclusion criteria.typ"
 
 = Screening Results
@@ -356,5 +356,5 @@ A selected primary study must pass all Inclusion Criteria and does not fail any 
 )
 
 
-== Refinement 3: Checking Abstract against IC/EC
+== Refinement 3: Checking Abstract and first skimming against IC/EC
 

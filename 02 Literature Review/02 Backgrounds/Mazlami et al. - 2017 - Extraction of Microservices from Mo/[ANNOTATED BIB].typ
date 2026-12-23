@@ -84,6 +84,6 @@
   microservices
 - \(-) potentially outdated
 - \(-) custom metrics
-- \(-) missing reference of Komondoor et al.
+- \(-) missing reference of Kommondor et al
 ]
 ]

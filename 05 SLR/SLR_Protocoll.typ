@@ -356,5 +356,5 @@ A selected primary study must pass all Inclusion Criteria and does not fail any 
 )
 
 
-== Refinement 3: Checking Abstract and first skimming against IC/EC
+== Refinement 3: Checking Abstract, Introduction and Conclusion against IC/EC
 
